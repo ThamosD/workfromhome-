@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d17">
+<title>RemoteJobs — Remote Work for Africans</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#060b14;--bg2:#0a1220;--card:#0f1a2b;--card2:#142236;--line:#1c2c44;--line2:#243a56;
+  --txt:#eef4fb;--mut:#8ba0bb;--em:#10b981;--em2:#059669;--em-glow:rgba(16,185,129,.35);
+  --amb:#f59e0b;--red:#ef4444;--blue:#3b82f6;
+  --rad:16px;--rad-lg:22px;
+  --sh:0 12px 34px rgba(0,0,0,.42);
+  --sh-em:0 12px 34px rgba(16,185,129,.22);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 480px at 80% -8%,#0e2236 0%,transparent 60%),
+    radial-gradient(700px 420px at 10% 100%,#0a1c2b 0%,transparent 60%),
+    var(--bg);
+  color:var(--txt);font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;font-size:15px;line-height:1.55;
+  min-height:100vh;min-height:100dvh;
+  overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;transition:transform .12s var(--ease)}
+button:active{transform:scale(.97)}
+a{color:var(--em);text-decoration:none}
+a:hover{text-decoration:underline}
+input,select,textarea{
+  width:100%;background:#0a1523;border:1.5px solid var(--line);border-radius:13px;
+  padding:13px 15px;color:var(--txt);outline:none;transition:border .18s var(--ease),box-shadow .18s var(--ease),background .18s;
+  font-size:15px;
+}
+input:hover,select:hover,textarea:hover{border-color:var(--line2)}
+input:focus,select:focus,textarea:focus{border-color:var(--em);box-shadow:0 0 0 3.5px rgba(16,185,129,.13);background:#0c1828}
+textarea{resize:vertical;min-height:100px}
+select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238ba0bb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+label{display:block;font-size:12.5px;color:var(--mut);margin:0 0 7px;font-weight:600;letter-spacing:.02em}
+.field{margin-bottom:15px}
+.row{display:flex;gap:12px}
+.row>*{flex:1;min-width:0}
+@media(max-width:520px){.row{flex-direction:column;gap:0}}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;border-radius:13px;font-weight:650;font-size:14.5px;
+  transition:all .16s var(--ease);white-space:nowrap;min-height:44px;
+  letter-spacing:-.005em;
+}
+.btn.primary{background:linear-gradient(135deg,var(--em),var(--em2));color:#03120c;box-shadow:0 6px 20px var(--em-glow)}
+.btn.primary:hover{filter:brightness(1.09);box-shadow:0 10px 26px var(--em-glow);transform:translateY(-1px)}
+.btn.ghost{background:#122036;color:var(--txt);border:1.5px solid var(--line)}
+.btn.ghost:hover{background:#182b42;border-color:var(--line2)}
+.btn.danger{background:rgba(239,68,68,.14);color:#fca5a5;border:1.5px solid rgba(239,68,68,.3)}
+.btn.danger:hover{background:rgba(239,68,68,.2)}
+.btn:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+.btn.sm{padding:8px 14px;font-size:13.5px;border-radius:11px;min-height:38px}
+.btn.wide{width:100%}
+.btn i{width:16px;height:16px;flex:0 0 16px}
+
+.card{background:linear-gradient(180deg,var(--card),#0c1626);border:1px solid var(--line);border-radius:var(--rad);padding:20px;box-shadow:var(--sh);transition:border-color .2s}
+.muted{color:var(--mut)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+.center{text-align:center}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.1;letter-spacing:-.025em;font-weight:800}
+h2{font-size:20px;letter-spacing:-.015em;font-weight:750}
+h3{font-size:16px;font-weight:700}
+p{color:inherit}
+
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.badge.green{background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)}
+.badge.amber{background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid rgba(245,158,11,.3)}
+.badge.red{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
+.badge.grey{background:#15243a;color:var(--mut);border:1px solid var(--line)}
+.badge i{width:11px;height:11px}
+
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+/* ---------- PUBLIC ---------- */
+.landing{max-width:1180px;margin:0 auto;padding:0 22px 70px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px;cursor:pointer;user-select:none}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--em),var(--em2));display:grid;place-items:center;color:#03120c;font-weight:900;font-size:13px;box-shadow:0 4px 14px var(--em-glow);letter-spacing:-.03em}
+.hero{padding:52px 0 44px;text-align:center}
+.hero h1{background:linear-gradient(180deg,#fff,#b8c9de);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{max-width:640px;margin:18px auto 30px;color:var(--mut);font-size:16.5px;line-height:1.6}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#0e1c2e;border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:13px;color:#a9bcd4;margin-bottom:24px;font-weight:600}
+.pill i{width:14px;height:14px;color:var(--em)}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:880px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .n{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:linear-gradient(135deg,#132a44,#0f1e31);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--em)}
+.step i{color:var(--em);flex:0 0 20px;margin-top:3px}
+
+.plan{border:1.5px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(180deg,var(--card),#0b1525);position:relative;transition:all .22s var(--ease)}
+.plan:hover{border-color:var(--line2);transform:translateY(-2px)}
+.plan.featured{border-color:rgba(16,185,129,.55);box-shadow:0 0 0 1px rgba(16,185,129,.22),0 18px 48px rgba(16,185,129,.12)}
+.plan .price{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:10px 0 4px}
+.plan ul{list-style:none;margin:18px 0;display:grid;gap:10px}
+.plan li{display:flex;gap:10px;font-size:13.5px;color:#d3e1ef;align-items:flex-start;line-height:1.5}
+.plan li i{color:var(--em);flex:0 0 16px;margin-top:3px;width:16px;height:16px}
+
+.notice{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.28);color:#a7f3d0;padding:13px 15px;border-radius:13px;font-size:13px;display:flex;gap:11px;align-items:flex-start;line-height:1.55}
+.notice i{flex:0 0 18px;width:18px;height:18px;margin-top:1px}
+.notice.amber{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.28);color:#fcd34d}
+
+footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;text-align:center;line-height:1.7}
+
+/* ---------- SHELL ---------- */
+.shell{display:flex;min-height:100vh;min-height:100dvh}
+.sidebar{
+  width:256px;flex:0 0 256px;background:linear-gradient(180deg,#0a1220,#080f1c);
+  border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;
+  height:100vh;height:100dvh;display:flex;flex-direction:column;gap:3px;
+  overflow-y:auto;transition:width .2s var(--ease),flex-basis .2s var(--ease);
+  scrollbar-width:thin;scrollbar-color:#1c2c44 transparent;
+}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:#1c2c44;border-radius:3px}
+.shell.collapsed .sidebar{width:76px;flex-basis:76px}
+.shell.collapsed .nav-label,.shell.collapsed .brand-text,.shell.collapsed .side-foot{display:none}
+.shell.collapsed .navitem{justify-content:center;padding:11px}
+
+.navitem{
+  display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;
+  color:#b3c5da;font-size:14px;font-weight:600;transition:all .16s var(--ease);
+  width:100%;text-align:left;min-height:44px;
+}
+.navitem:hover{background:#122236;color:#fff}
+.navitem.active{
+  background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(16,185,129,.06));
+  color:#6ee7b7;box-shadow:inset 0 0 0 1px rgba(16,185,129,.32);
+}
+.navitem i{width:18px;height:18px;flex:0 0 18px}
+.side-foot{margin-top:auto;padding:14px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);line-height:1.6}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  display:flex;align-items:center;gap:12px;padding:14px 20px;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;
+  background:rgba(6,11,20,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.topbar .spacer{flex:1}
+.topbar .title{font-weight:750;font-size:15.5px;letter-spacing:-.01em}
+.content{padding:22px;max-width:1080px;width:100%;margin:0 auto;padding-bottom:44px}
+
+.bottomnav{display:none}
+.scrim{display:none}
+
+@media(max-width:920px){
+  .sidebar{position:fixed;left:0;top:0;z-index:70;transform:translateX(-100%);
+    transition:transform .28s var(--ease);width:280px;flex-basis:280px;
+    box-shadow:12px 0 40px rgba(0,0,0,.5)}
+  .sidebar.open{transform:translateX(0)}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.6);
+    z-index:65;opacity:0;pointer-events:none;transition:opacity .2s var(--ease);
+    backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .bottomnav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    background:rgba(9,17,29,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+    z-index:50;justify-content:space-around;gap:2px;
+  }
+  .bottomnav button{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-size:10.5px;color:var(--mut);font-weight:650;padding:6px 10px;
+    border-radius:11px;flex:1;min-width:0;transition:all .15s;
+  }
+  .bottomnav button.active{color:var(--em);background:rgba(16,185,129,.08)}
+  .bottomnav i{width:20px;height:20px}
+  .content{padding:16px 14px 104px}
+  .topbar{padding:12px 14px}
+}
+
+/* ---------- BALANCE CARD ---------- */
+.balance{
+  background:linear-gradient(135deg,#10a574,#0a8a5f 50%,#076b48);
+  border-radius:22px;padding:24px;color:#f0fff9;position:relative;
+  overflow:hidden;box-shadow:0 20px 48px rgba(9,120,86,.3);
+}
+.balance::before{
+  content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.2),transparent 70%);
+  top:-110px;right:-80px;pointer-events:none;
+}
+.balance::after{
+  content:"";position:absolute;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%);
+  bottom:-100px;left:-40px;pointer-events:none;
+}
+.balance>*{position:relative;z-index:1}
+.balance .label{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.82;font-weight:700}
+.balance .amount{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.03em;margin:8px 0 4px}
+.balance .meta{font-size:13px;opacity:.88;font-weight:500}
+.balance .split{display:flex;gap:22px;margin-top:20px;font-size:13px;flex-wrap:wrap}
+.balance .split div span{display:block;opacity:.72;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:2px}
+
+.stat{background:linear-gradient(180deg,#101c2e,#0d1829);border:1px solid var(--line);border-radius:15px;padding:16px;transition:border-color .18s}
+.stat:hover{border-color:var(--line2)}
+.stat .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}
+.stat .v{font-size:22px;font-weight:800;margin-top:5px;letter-spacing:-.025em}
+
+/* ---------- TASK CARD ---------- */
+.task{
+  background:linear-gradient(180deg,var(--card),#0b1524);
+  border:1px solid var(--line);border-radius:15px;padding:16px;
+  display:flex;gap:14px;align-items:flex-start;transition:all .18s var(--ease);
+}
+.task:hover{border-color:var(--line2);transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.24)}
+.task .ico{
+  width:44px;height:44px;flex:0 0 44px;border-radius:13px;
+  background:linear-gradient(135deg,#152a44,#0f2034);border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--em);
+}
+.task .ico i{width:20px;height:20px}
+.task .pay{margin-left:auto;font-weight:800;color:#6ee7b7;white-space:nowrap;font-size:15.5px;letter-spacing:-.01em}
+
+.locked{position:relative;overflow:hidden}
+.locked::before{
+  content:"";position:absolute;inset:0;
+  background:rgba(6,11,20,.68);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  z-index:2;border-radius:15px;
+}
+.locked .lockmsg{
+  position:absolute;inset:0;z-index:3;display:grid;place-items:center;
+  text-align:center;padding:14px;font-size:12.5px;color:#d3e1ef;font-weight:650;
+}
+.locked .lockmsg span{display:inline-flex;align-items:center;gap:6px;background:rgba(9,17,29,.85);padding:7px 14px;border-radius:999px;border:1px solid var(--line)}
+
+@media(max-width:520px){
+  .task{flex-wrap:wrap;padding:14px;gap:12px}
+  .task .ico{width:38px;height:38px;flex:0 0 38px}
+  .task .ico i{width:17px;height:17px}
+  .task .pay{font-size:14.5px}
+}
+
+/* ---------- PAYWALL ---------- */
+.paywall{
+  background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(245,158,11,.04));
+  border:1.5px solid rgba(245,158,11,.38);border-radius:17px;padding:20px;
+  display:flex;gap:15px;align-items:flex-start;
+}
+.paywall i{color:var(--amb);flex:0 0 24px;width:24px;height:24px;margin-top:2px}
+.paywall h3{margin-bottom:6px}
+
+/* ---------- MODAL ---------- */
+#modal-root{position:fixed;inset:0;z-index:100;display:none}
+#modal-root.open{display:block}
+.modal-scrim{position:absolute;inset:0;background:rgba(3,7,14,.75);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:fade .18s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{
+  position:relative;max-width:540px;margin:6vh auto;padding:24px;
+  background:linear-gradient(180deg,#122032,#0c1727);
+  border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 30px 80px rgba(0,0,0,.65);max-height:88vh;overflow-y:auto;
+  z-index:1;animation:pop .22s var(--ease);scrollbar-width:thin;
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.modal h3{margin-bottom:8px;padding-right:32px;font-size:18px}
+.modal .close{position:absolute;top:16px;right:16px;color:var(--mut);padding:8px;border-radius:10px;transition:all .15s}
+.modal .close:hover{background:#16253b;color:#fff}
+.modal .close i{width:18px;height:18px}
+@media(max-width:560px){
+  .modal{margin:0;max-width:100%;width:100%;height:100%;max-height:100vh;border-radius:0;padding:20px;padding-top:60px}
+  .modal .close{top:14px;right:14px}
+}
+
+/* ---------- TOAST ---------- */
+#toast-root{
+  position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:200;
+  display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;
+  padding:0 16px;max-width:100%;
+}
+.toast{
+  background:#122032;border:1px solid var(--line);border-left:3px solid var(--em);
+  padding:12px 18px;border-radius:12px;font-size:13.5px;font-weight:550;
+  box-shadow:0 14px 36px rgba(0,0,0,.55);animation:pop .2s var(--ease);
+  max-width:400px;line-height:1.45;
+}
+.toast.err{border-left-color:var(--red)}
+.toast.warn{border-left-color:var(--amb)}
+
+/* ---------- MISC ---------- */
+.reveal{animation:reveal .3s var(--ease)}
+@keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.inline-code{background:#122236;padding:2px 8px;border-radius:6px;font-family:ui-monospace,monospace;font-size:13px;color:#6ee7b7;border:1px solid var(--line)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.stat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script>
+/* =========================================================
+   REMOTEJOBS — Version 1
+   Browser-only. All data lives in localStorage.
+   ========================================================= */
+
+/* ---------- 1. CONFIG ---------- */
+const DEFAULT_SETTINGS = {
+  bankName:      'Moniepoint MFB',
+  accountName:   'Emmanuel Chiemezuo Okechukwu',
+  accountNumber: '5196853183',
+  telegram:      'https://t.me/Paymentverificationandsupport',
+  minWithdraw:   2000,
+  hrCode:        'HR-2026'
+};
+
+const PLANS = {
+  beginner: { key:'beginner', name:'Beginner', fee:7500,  credit:7000,  taskPay:1000, level:1,
+    blurb:'Entry-level remote tasks at ₦1,000 per approved job.' },
+  pro:      { key:'pro', name:'Pro', fee:10500, credit:10000, taskPay:2500, level:2,
+    blurb:'Higher-paying assignments and priority task opportunities.' },
+  premium:  { key:'premium', name:'Premium', fee:14000, credit:13000, taskPay:4000, level:3,
+    blurb:'Premium assignments, top rates and first access to new work.' }
+};
+
+const COUNTRIES = [
+  {name:'Nigeria',dial:'+234',cur:'NGN'},      {name:'Ghana',dial:'+233',cur:'GHS'},
+  {name:'Kenya',dial:'+254',cur:'KES'},        {name:'South Africa',dial:'+27',cur:'ZAR'},
+  {name:'Uganda',dial:'+256',cur:'UGX'},       {name:'Tanzania',dial:'+255',cur:'TZS'},
+  {name:'Rwanda',dial:'+250',cur:'RWF'},       {name:'Zambia',dial:'+260',cur:'ZMW'},
+  {name:'Zimbabwe',dial:'+263',cur:'USD'},     {name:'Cameroon',dial:'+237',cur:'XAF'},
+  {name:'Egypt',dial:'+20',cur:'EGP'},         {name:'Morocco',dial:'+212',cur:'MAD'},
+  {name:'Ethiopia',dial:'+251',cur:'ETB'},     {name:'Senegal',dial:'+221',cur:'XOF'},
+  {name:'Côte d\'Ivoire',dial:'+225',cur:'XOF'},{name:'Botswana',dial:'+267',cur:'BWP'},
+  {name:'Namibia',dial:'+264',cur:'NAD'},      {name:'Malawi',dial:'+265',cur:'MWK'},
+  {name:'Mozambique',dial:'+258',cur:'MZN'},   {name:'Angola',dial:'+244',cur:'AOA'}
+];
+
+/* Illustrative static rates — 1 NGN in local currency. */
+const CUR = {
+  NGN:{sym:'₦',rate:1,dec:0},        USD:{sym:'$',rate:1/1540,dec:2},
+  GHS:{sym:'GH₵',rate:0.0095,dec:2},  KES:{sym:'KSh',rate:0.084,dec:0},
+  ZAR:{sym:'R',rate:0.0118,dec:2},    UGX:{sym:'USh',rate:2.4,dec:0},
+  TZS:{sym:'TSh',rate:1.7,dec:0},     RWF:{sym:'FRw',rate:0.9,dec:0},
+  ZMW:{sym:'ZK',rate:0.017,dec:2},    XAF:{sym:'FCFA',rate:0.4,dec:0},
+  XOF:{sym:'CFA',rate:0.4,dec:0},     EGP:{sym:'E£',rate:0.032,dec:2},
+  MAD:{sym:'DH',rate:0.0065,dec:2},   ETB:{sym:'Br',rate:0.08,dec:0},
+  BWP:{sym:'P',rate:0.0088,dec:2},    NAD:{sym:'N$',rate:0.0118,dec:2},
+  MWK:{sym:'MK',rate:1.13,dec:0},     MZN:{sym:'MT',rate:0.041,dec:2},
+  AOA:{sym:'Kz',rate:0.59,dec:0}
+};
+
+const SEED_TASKS = [
+  { title:'Rewrite 5 product descriptions', level:'beginner', reward:1000, category:'Writing',
+    description:'Rewrite five short e-commerce product descriptions (60–80 words each) in clear, persuasive English. Deliver as a single text document.' },
+  { title:'Data entry — 50 rows into spreadsheet', level:'beginner', reward:1000, category:'Data Entry',
+    description:'Transfer 50 rows from a provided image into a clean spreadsheet. Columns: name, phone, city, category, notes.' },
+  { title:'Transcribe a 5-minute audio clip', level:'beginner', reward:1000, category:'Transcription',
+    description:'Transcribe a 5-minute English audio clip with timestamps every 30 seconds. Accuracy above 95%.' },
+  { title:'Social media engagement (20 posts)', level:'beginner', reward:1000, category:'Social Media',
+    description:'Leave 20 genuine, relevant comments on the provided list of posts. Submit a screenshot log.' },
+  { title:'Write a 600-word blog article', level:'pro', reward:2500, category:'Writing',
+    description:'Write a 600-word article on an assigned topic. Include a title, three subheadings and a conclusion. Plagiarism-free.' },
+  { title:'Research brief — 5 competitor summaries', level:'pro', reward:2500, category:'Research',
+    description:'Produce a 200-word summary for each of five competitor brands: pricing, positioning and one strength/weakness.' },
+  { title:'Design a social media flyer', level:'pro', reward:2500, category:'Design',
+    description:'Design one square flyer (1080×1080) for a promo campaign. Deliver PNG plus the editable source file.' },
+  { title:'Website QA test report (10 pages)', level:'premium', reward:4000, category:'Testing',
+    description:'Test 10 pages on desktop and mobile. Report broken links, layout bugs and slow-loading elements with screenshots.' },
+  { title:'Virtual assistant — inbox triage report', level:'premium', reward:4000, category:'Virtual Assistance',
+    description:'Categorise 40 sample support emails by priority and write a one-line suggested reply for each.' },
+  { title:'AI-assisted content pack (5 posts + captions)', level:'premium', reward:4000, category:'AI Content',
+    description:'Produce five social posts with captions and hashtags for a small business. AI tools allowed; human edit required.' }
+];
+
+/* ---------- 2. STORAGE ---------- */
+const DB = {
+  get(k, d){ try{ const v = localStorage.getItem('rj_'+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('rj_'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+const settings = () => Object.assign({}, DEFAULT_SETTINGS, DB.get('settings', {}));
+const getUsers  = () => DB.get('users', {});
+const saveUsers = (u) => DB.set('users', u);
+const getTasks  = () => DB.get('tasks', []);
+const saveTasks = (t) => DB.set('tasks', t);
+const getSubs   = () => DB.get('submissions', []);
+const saveSubs  = (s) => DB.set('submissions', s);
+const getWds    = () => DB.get('withdrawals', []);
+const saveWds   = (w) => DB.set('withdrawals', w);
+
+/* ---------- 3. HELPERS ---------- */
+const $  = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+
+function money(ngn, cur){
+  const c = CUR[cur] || CUR.NGN;
+  const v = ngn * c.rate;
+  return c.sym + (c.dec ? v.toFixed(c.dec) : Math.round(v).toLocaleString());
+}
+const fmt = (n) => '₦' + Math.round(n).toLocaleString();
+
+function toast(msg, type){
+  const t = document.createElement('div');
+  t.className = 'toast' + (type === 'err' ? ' err' : type === 'warn' ? ' warn' : '');
+  t.textContent = msg;
+  $('#toast-root').appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transform='translateY(-8px)'; t.style.transition='.3s'; }, 2600);
+  setTimeout(() => t.remove(), 3000);
+}
+
+function modal(title, body, footer){
+  $('#modal-root').innerHTML =
+    '<div class="modal-scrim" onclick="closeModal()"></div>' +
+    '<div class="modal">' +
+      '<button class="close" onclick="closeModal()"><i data-lucide="x"></i></button>' +
+      '<h3>' + title + '</h3>' + body +
+      (footer ? '<div style="margin-top:18px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">' + footer + '</div>' : '') +
+    '</div>';
+  $('#modal-root').classList.add('open');
+  lucide.createIcons();
+}
+function closeModal(){ $('#modal-root').classList.remove('open'); $('#modal-root').innerHTML=''; }
+
+/* ---------- STATE ---------- */
+const state = { route:'landing', phone:null, sidebarOpen:false, collapsed:false, hrTab:'tasks', hrAuthed:false, planChoice:'beginner' };
+
+const me = () => getUsers()[state.phone] || null;
+function updateMe(fn){
+  const all = getUsers(); const u = all[state.phone]; if(!u) return;
+  fn(u); all[state.phone] = u; saveUsers(all);
+}
+const balance = (u) => (u.credit || 0) + (u.earned || 0) - (u.withdrawn || 0);
+
+/* ---------- 4. ROUTER ---------- */
+function go(route){ state.route = route; state.sidebarOpen = false; render(); window.scrollTo(0,0); }
+
+function render(){
+  const app = $('#app');
+  if (!me()) {
+    app.innerHTML = state.route === 'register' ? viewRegister()
+                  : state.route === 'login'    ? viewLogin()
+                  : viewLanding();
+    $('#app').className = '';
+  } else {
+    app.innerHTML = viewShell();
+  }
+  lucide.createIcons();
+}
+
+/* =========================================================
+   5. PUBLIC VIEWS
+   ========================================================= */
+function viewLanding(){
+  const s = settings();
+  const planCard = (p) => `
+    <div class="plan ${p.key==='pro'?'featured':''}">
+      ${p.key==='pro'?'<span class="badge green" style="position:absolute;top:18px;right:18px">Most popular</span>':''}
+      <div class="badge grey">${p.name}</div>
+      <div class="price">${fmt(p.fee)}<span class="muted small" style="font-weight:500"> / month</span></div>
+      <div class="muted small" style="line-height:1.55">${p.blurb}</div>
+      <ul>
+        <li><i data-lucide="check"></i><span>${fmt(p.credit)} welcome credit on registration</span></li>
+        <li><i data-lucide="check"></i><span>Tasks paying <strong>${fmt(p.taskPay)}</strong> per approved job</span></li>
+        <li><i data-lucide="check"></i><span>${p.level>=2?'Priority task queue':'Standard task queue'}</span></li>
+        <li><i data-lucide="check"></i><span>${p.level>=3?'Premium assignments + top rates':'Escrow-protected payouts'}</span></li>
+      </ul>
+      <button class="btn ${p.key==='pro'?'primary':'ghost'} wide" onclick="startRegistration('${p.key}')">
+        Choose ${p.name}
+      </button>
+    </div>`;
+
+  return `
+  <div class="landing">
+    <header class="nav">
+      <div class="brand" onclick="go('landing')"><span class="logo">RJ</span> RemoteJobs</div>
+      <div style="display:flex;gap:10px">
+        <button class="btn ghost sm" onclick="go('login')">Log in</button>
+        <button class="btn primary sm" onclick="go('register')">Get started</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="pill"><i data-lucide="globe"></i> Open to contributors across Africa</div>
+      <h1>Real remote work,<br>built for Africans.</h1>
+      <p class="sub">Pick a membership, activate your account and start completing
+      HR-uploaded tasks from anywhere. Get paid per approved job, straight to your bank.</p>
+      <div class="cta">
+        <button class="btn primary" onclick="go('register')"><i data-lucide="rocket"></i> Create free account</button>
+        <button class="btn ghost" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">See plans</button>
+      </div>
+    </section>
+
+    <section class="grid g3" style="margin-bottom:38px">
+      <div class="card"><div class="step"><div class="n">1</div><div>
+        <h3>Register</h3><p class="muted small" style="margin-top:4px">Name, phone, email, country and password. You stay signed in on this device.</p>
+      </div></div></div>
+      <div class="card"><div class="step"><div class="n">2</div><div>
+        <h3>Activate</h3><p class="muted small" style="margin-top:4px">Pay your monthly membership, send the receipt on Telegram, and HR activates your account.</p>
+      </div></div></div>
+      <div class="card"><div class="step"><div class="n">3</div><div>
+        <h3>Work &amp; earn</h3><p class="muted small" style="margin-top:4px">Claim tasks from your queue, submit your work, get paid when HR approves it.</p>
+      </div></div></div>
+    </section>
+
+    <section id="plans" style="margin-bottom:38px">
+      <h2 style="margin-bottom:8px">Membership plans</h2>
+      <p class="muted small" style="margin-bottom:20px">Monthly billing. Welcome credit is added at registration and unlocks once your account is activated.</p>
+      <div class="grid g3">${Object.values(PLANS).map(planCard).join('')}</div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-bottom:16px">What you should know</h2>
+      <div class="grid g2" style="margin-top:8px;gap:18px">
+        <div class="step"><i data-lucide="shield-check"></i>
+          <div><h3>Membership, not a job guarantee</h3><p class="muted small" style="margin-top:4px">Your fee buys access to the task queue. Earnings depend on the work you complete and get approved.</p></div></div>
+        <div class="step"><i data-lucide="wallet"></i>
+          <div><h3>Welcome credit ≠ salary</h3><p class="muted small" style="margin-top:4px">The starting balance is a promotional credit. It is shown separately from money you actually earn from tasks.</p></div></div>
+        <div class="step"><i data-lucide="users"></i>
+          <div><h3>HR-managed tasks</h3><p class="muted small" style="margin-top:4px">Every task is uploaded and reviewed by our HR team. Submissions are approved or rejected with a reason.</p></div></div>
+        <div class="step"><i data-lucide="clock"></i>
+          <div><h3>Manual activation</h3><p class="muted small" style="margin-top:4px">Receipts are verified by a human. Activation is usually completed after your receipt is confirmed on Telegram.</p></div></div>
+      </div>
+    </section>
+
+    <footer>
+      © ${new Date().getFullYear()} RemoteJobs — All rights reserved.
+      <br>Support: <a href="${esc(s.telegram)}" target="_blank" rel="noopener">Telegram</a>
+    </footer>
+  </div>`;
+}
+
+function viewRegister(){
+  const countryOpts = COUNTRIES.map(c => `<option value="${esc(c.name)}">${esc(c.name)} (${c.dial})</option>`).join('');
+  return `
+  <div class="landing" style="max-width:580px">
+    <header class="nav">
+      <div class="brand" onclick="go('landing')"><span class="logo">RJ</span> RemoteJobs</div>
+      <button class="btn ghost sm" onclick="go('landing')">Back</button>
+    </header>
+
+    <div class="card" style="margin-top:8px">
+      <h2>Create your account</h2>
+      <p class="muted small" style="margin:6px 0 20px">Takes under a minute. You'll be signed in automatically on this device.</p>
+
+      <form onsubmit="register(event)">
+        <div class="row">
+          <div class="field"><label>First name</label><input name="firstName" required placeholder="Ada" autocomplete="given-name"></div>
+          <div class="field"><label>Last name</label><input name="lastName" required placeholder="Okafor" autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label>Email address</label><input name="email" type="email" required placeholder="you@email.com" autocomplete="email"></div>
+        <div class="row">
+          <div class="field"><label>Country</label><select name="country" required>${countryOpts}</select></div>
+          <div class="field"><label>Phone number</label><input name="phone" required placeholder="8012345678" inputmode="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field">
+          <label>Membership plan</label>
+          <select name="plan" onchange="state.planChoice=this.value">
+            ${Object.values(PLANS).map(p => `<option value="${p.key}" ${p.key==='beginner'?'selected':''}>${p.name} — ${fmt(p.fee)}/month</option>`).join('')}
+          </select>
+        </div>
+        <div class="row">
+          <div class="field"><label>Password</label><input name="password" type="password" required minlength="6" placeholder="At least 6 characters"></div>
+          <div class="field"><label>Confirm password</label><input name="confirm" type="password" required minlength="6" placeholder="Repeat password"></div>
+        </div>
+
+        <button class="btn primary wide" type="submit" style="margin-top:8px"><i data-lucide="user-plus"></i> Create account</button>
+      </form>
+
+      <p class="center small muted" style="margin-top:18px">
+        Already registered? <a href="#" onclick="go('login');return false">Log in</a>
+      </p>
+    </div>
+  </div>`;
+}
+
+function viewLogin(){
+  return `
+  <div class="landing" style="max-width:480px">
+    <header class="nav">
+      <div class="brand" onclick="go('landing')"><span class="logo">RJ</span> RemoteJobs</div>
+      <button class="btn ghost sm" onclick="go('landing')">Back</button>
+    </header>
+    <div class="card" style="margin-top:8px">
+      <h2>Welcome back</h2>
+      <p class="muted small" style="margin:6px 0 20px">Enter the phone number you registered with. No password needed on this device.</p>
+      <form onsubmit="login(event)">
+        <div class="field"><label>Phone number</label><input name="phone" required placeholder="08012345678" inputmode="tel"></div>
+        <button class="btn primary wide" type="submit" style="margin-top:6px"><i data-lucide="log-in"></i> Continue</button>
+      </form>
+      <p class="center small muted" style="margin-top:18px">
+        New here? <a href="#" onclick="go('register');return false">Create an account</a>
+      </p>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   6. AUTH ACTIONS
+   ========================================================= */
+function startRegistration(plan){ state.planChoice = plan; go('register'); setTimeout(()=>{ const el=document.querySelector('[name=plan]'); if(el) el.value = plan; }, 30); }
+
+function register(e){
+  e.preventDefault();
+  const f = e.target;
+  const data = {
+    firstName: f.firstName.value.trim(),
+    lastName:  f.lastName.value.trim(),
+    email:     f.email.value.trim().toLowerCase(),
+    country:   f.country.value,
+    phoneRaw:  f.phone.value.replace(/\s+/g,''),
+    plan:      f.plan.value,
+    password:  f.password.value
+  };
+  if (data.password !== f.confirm.value) { toast('Passwords do not match', 'err'); return; }
+
+  const country = COUNTRIES.find(c => c.name === data.country) || COUNTRIES[0];
+  const phone = country.dial + data.phoneRaw.replace(/^0+/, '');
+
+  const all = getUsers();
+  if (all[phone]) { toast('That phone number is already registered. Log in instead.', 'err'); return; }
+  if (Object.values(all).some(u => u.email === data.email)) { toast('That email is already in use.', 'err'); return; }
+
+  const plan = PLANS[data.plan] || PLANS.beginner;
+  all[phone] = {
+    id: uid(),
+    firstName: data.firstName, lastName: data.lastName,
+    email: data.email, phone, country: data.country, currency: country.cur,
+    plan: plan.key, password: data.password,
+    activated: false, activationStatus: 'none', activationPlan: plan.key,
+    credit: plan.credit, earned: 0, withdrawn: 0,
+    bank: null, createdAt: Date.now()
+  };
+  saveUsers(all);
+  DB.set('session', { phone });
+  state.phone = phone;
+  go('overview');
+  toast('Account created. Activate to unlock your task queue.');
+}
+
+function login(e){
+  e.preventDefault();
+  const raw = e.target.phone.value.replace(/\s+/g,'');
+  const all = getUsers();
+  let key = Object.keys(all).find(k => k === raw || k === '+' + raw.replace(/^\+/,'') || k.endsWith(raw.replace(/^0+/,'')) || k === '+' + raw);
+  if (!key) { toast('No account found for that number on this device.', 'err'); return; }
+  DB.set('session', { phone: key });
+  state.phone = key;
+  go('overview');
+  toast('Welcome back, ' + all[key].firstName);
+}
+
+function logout(){
+  DB.set('session', null);
+  state.phone = null; state.hrAuthed = false;
+  go('landing');
+  toast('Signed out.');
+}
+
+/* =========================================================
+   7. APP SHELL
+   ========================================================= */
+function viewShell(){
+  const u = me(); const p = PLANS[u.plan];
+  const items = [
+    ['overview','layout-dashboard','Overview'],
+    ['tasks','list-checks','Task Queue'],
+    ['earnings','trending-up','Earnings'],
+    ['withdraw','banknote','Withdraw'],
+    ['bank','landmark','Bank Account'],
+    ['activate','shield-check','Activation'],
+    ['profile','user','Profile']
+  ];
+  const nav = items.map(([r,icon,label]) =>
+    `<button class="navitem ${state.route===r?'active':''}" onclick="go('${r}')">
+       <i data-lucide="${icon}"></i><span class="nav-label">${label}</span>
+     </button>`).join('');
+
+  const body =
+    state.route === 'overview' ? viewOverview() :
+    state.route === 'tasks'    ? viewTasks() :
+    state.route === 'earnings' ? viewEarnings() :
+    state.route === 'withdraw' ? viewWithdraw() :
+    state.route === 'bank'     ? viewBank() :
+    state.route === 'activate' ? viewActivate() :
+    state.route === 'profile'  ? viewProfile() :
+    state.route === 'hr'       ? viewHR() : viewOverview();
+
+  return `
+  <div class="shell ${state.collapsed?'collapsed':''}">
+    <div class="scrim ${state.sidebarOpen?'show':''}" onclick="state.sidebarOpen=false;render()"></div>
+
+    <aside class="sidebar ${state.sidebarOpen?'open':''}">
+      <div class="brand" style="padding:6px 10px 16px" onclick="go('overview')">
+        <span class="logo">RJ</span><span class="brand-text">RemoteJobs</span>
+      </div>
+
+      ${nav}
+      <button class="navitem ${state.route==='hr'?'active':''}" onclick="go('hr')">
+        <i data-lucide="briefcase"></i><span class="nav-label">HR Panel</span>
+      </button>
+
+      <div style="margin-top:14px"></div>
+      <button class="navitem" onclick="logout()"><i data-lucide="log-out"></i><span class="nav-label">Sign out</span></button>
+
+      <div class="side-foot">
+        <div style="font-weight:750;color:#c7d6e8">${esc(u.firstName)} ${esc(u.lastName)}</div>
+        <div style="margin-top:2px">${esc(u.phone)}</div>
+        <div style="margin-top:6px;color:#6ee7b7;font-weight:600">${p.name} plan</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="btn ghost sm" onclick="toggleSidebar()" style="padding:9px"><i data-lucide="menu"></i></button>
+        <div class="title">${titleFor(state.route)}</div>
+        <div class="spacer"></div>
+        ${u.activated
+          ? `<span class="badge green"><i data-lucide="check-circle"></i> Active</span>`
+          : `<span class="badge amber"><i data-lucide="clock"></i> Not activated</span>`}
+        <div class="badge grey mono">${fmt(balance(u))}</div>
+      </header>
+
+      <div class="content reveal">${body}</div>
+    </main>
+
+    <nav class="bottomnav">
+      <button class="${state.route==='overview'?'active':''}" onclick="go('overview')"><i data-lucide="layout-dashboard"></i>Home</button>
+      <button class="${state.route==='tasks'?'active':''}" onclick="go('tasks')"><i data-lucide="list-checks"></i>Tasks</button>
+      <button class="${state.route==='earnings'?'active':''}" onclick="go('earnings')"><i data-lucide="trending-up"></i>Earnings</button>
+      <button class="${state.route==='withdraw'?'active':''}" onclick="go('withdraw')"><i data-lucide="banknote"></i>Withdraw</button>
+      <button onclick="toggleSidebar()"><i data-lucide="menu"></i>More</button>
+    </nav>
+  </div>`;
+}
+
+function titleFor(r){
+  return { overview:'Overview', tasks:'Task Queue', earnings:'Earnings', withdraw:'Withdraw Funds',
+           bank:'Bank Account', activate:'Account Activation', profile:'Profile', hr:'HR Workspace' }[r] || 'Overview';
+}
+function toggleSidebar(){ state.sidebarOpen = !state.sidebarOpen; render(); }
+
+/* =========================================================
+   8. ACTIVATION GATE
+   ========================================================= */
+function guard(){
+  const u = me();
+  if (u.activated) return true;
+  modal(
+    '<span style="display:flex;align-items:center;gap:9px"><i data-lucide="lock" style="color:var(--amb)"></i> Activate your account</span>',
+    `<p class="muted small" style="margin-top:8px">Your account is registered but not activated yet.
+     Activation unlocks your task queue, submissions, earnings and withdrawals.</p>
+     <div class="notice amber" style="margin-top:16px">
+       <i data-lucide="info"></i>
+       <div class="tiny">${u.activationStatus === 'pending'
+         ? 'Your receipt is awaiting verification. HR will activate your account shortly.'
+         : 'Pay your membership fee and send the receipt on Telegram to get activated.'}</div>
+     </div>`,
+    `<button class="btn ghost" onclick="closeModal()">Later</button>
+     <button class="btn primary" onclick="closeModal();go('activate')">Activate account</button>`
+  );
+  return false;
+}
+
+/* =========================================================
+   9. OVERVIEW
+   ========================================================= */
+function viewOverview(){
+  const u = me(); const p = PLANS[u.plan]; const s = settings();
+  const subs = getSubs().filter(x => x.phone === u.phone);
+  const pending = subs.filter(x => x.status === 'pending').length;
+  const approved = subs.filter(x => x.status === 'approved').length;
+  const bal = balance(u);
+
+  const available = getTasks().filter(t => PLANS[t.level].level <= p.level && !subs.some(x => x.taskId === t.id));
+
+  return `
+  <div class="grid" style="gap:16px">
+
+    <div class="balance">
+      <div class="label">Account balance</div>
+      <div class="amount mono">${fmt(bal)}</div>
+      <div class="meta">${p.name} membership · ${u.activated ? 'Active' : 'Activation pending'}</div>
+      <div class="split">
+        <div><span>Welcome credit</span>${fmt(u.credit)}</div>
+        <div><span>Task earnings</span>${fmt(u.earned)}</div>
+        <div><span>Withdrawn</span>${fmt(u.withdrawn)}</div>
+      </div>
+    </div>
+
+    ${!u.activated ? `
+    <div class="paywall">
+      <i data-lucide="alert-triangle"></i>
+      <div style="flex:1">
+        <h3>Activate your escrow contract</h3>
+        <p class="muted small" style="margin:6px 0 14px">
+          ${u.activationStatus === 'pending'
+            ? 'Your payment receipt has been submitted and is awaiting HR verification. You will be able to submit tasks once approved.'
+            : 'Your ' + fmt(p.credit) + ' welcome credit is locked. Pay your ' + fmt(p.fee) + ' ' + p.name + ' membership and send the receipt on Telegram to unlock tasks and withdrawals.'}
+        </p>
+        <button class="btn primary" onclick="go('activate')">
+          <i data-lucide="shield-check"></i>
+          ${u.activationStatus === 'pending' ? 'View activation status' : 'Activate account'}
+        </button>
+      </div>
+    </div>` : `
+    <div class="notice">
+      <i data-lucide="check-circle"></i>
+      <div><strong>Your account is active.</strong> You can claim tasks, submit work and request withdrawals.</div>
+    </div>`}
+
+    <div class="stat-grid">
+      <div class="stat"><div class="k">Completed tasks</div><div class="v mono">${approved}</div></div>
+      <div class="stat"><div class="k">Pending reviews</div><div class="v mono">${pending}</div></div>
+      <div class="stat"><div class="k">Pay per approved task</div><div class="v mono">${fmt(p.taskPay)}</div></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap">
+        <h2>Task queue</h2>
+        <span class="badge grey">${p.name} tier</span>
+      </div>
+
+      ${available.length === 0
+        ? `<p class="muted small">No open tasks in your tier right now. HR uploads new assignments regularly — check back soon.</p>`
+        : `<div class="grid" style="gap:11px">
+            ${available.slice(0,4).map(t => taskCard(t, true)).join('')}
+           </div>`}
+
+      <div style="margin-top:16px">
+        <button class="btn ghost wide" onclick="go('tasks')">View full task queue</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:14px">Quick actions</h2>
+      <div class="grid g2" style="gap:11px">
+        <button class="btn ghost" onclick="go('tasks')"><i data-lucide="list-checks"></i> Start a task</button>
+        <button class="btn ghost" onclick="go('withdraw')"><i data-lucide="banknote"></i> Withdraw · min ${fmt(s.minWithdraw)}</button>
+        <button class="btn ghost" onclick="go('bank')"><i data-lucide="landmark"></i> Bank setup</button>
+        <a class="btn ghost" href="${esc(s.telegram)}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Telegram support</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function taskCard(t, compact){
+  const u = me();
+  const locked = !u.activated;
+  const subs = getSubs();
+  const already = subs.some(s => s.taskId === t.id && s.phone === u.phone);
+  const lvl = PLANS[t.level];
+
+  return `
+  <div class="task ${locked?'locked':''}">
+    ${locked?`<div class="lockmsg"><span><i data-lucide="lock" style="width:14px;height:14px"></i> Activate your account to unlock</span></div>`:''}
+    <div class="ico"><i data-lucide="${iconFor(t.category)}"></i></div>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <strong style="letter-spacing:-.005em">${esc(t.title)}</strong>
+        <span class="badge grey">${lvl.name}</span>
+      </div>
+      ${compact?'':`<p class="muted small" style="margin-top:7px;line-height:1.55">${esc(t.description)}</p>`}
+      <div class="small muted" style="margin-top:9px">
+        ${esc(t.category)} · ${already ? 'Submitted' : 'Open'}
+      </div>
+    </div>
+    <div style="text-align:right;flex-shrink:0">
+      <div class="pay mono">+${fmt(t.reward)}</div>
+      ${already
+        ? `<span class="badge grey" style="margin-top:8px">Submitted</span>`
+        : `<button class="btn primary sm" style="margin-top:10px" onclick="openTask('${t.id}')">Start</button>`}
+    </div>
+  </div>`;
+}
+
+function iconFor(cat){
+  const map = { Writing:'pen-line', 'Data Entry':'table', Transcription:'mic', 'Social Media':'share-2',
+    Research:'search', Design:'palette', Testing:'bug', 'Virtual Assistance':'headset', 'AI Content':'sparkles' };
+  return map[cat] || 'briefcase';
+}
+
+/* =========================================================
+   10. TASK QUEUE
+   ========================================================= */
+function viewTasks(){
+  const u = me(); const p = PLANS[u.plan];
+  const subs = getSubs();
+  const tasks = getTasks()
+    .filter(t => PLANS[t.level].level <= p.level)
+    .sort((a,b) => PLANS[a.level].level - PLANS[b.level].level);
+
+  return `
+  <div class="grid" style="gap:16px">
+    ${!u.activated ? `
+    <div class="paywall">
+      <i data-lucide="lock"></i>
+      <div style="flex:1">
+        <h3>Your task queue is locked</h3>
+        <p class="muted small" style="margin:6px 0 14px">Activate your ${p.name} membership to view task details and submit work.</p>
+        <button class="btn primary" onclick="go('activate')">Activate account</button>
+      </div>
+    </div>` : ''}
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap">
+        <h2>${p.name} task queue</h2>
+        <span class="badge green">${fmt(p.taskPay)} / approved task</span>
+      </div>
+      ${tasks.length === 0
+        ? `<p class="muted small">No tasks available for your tier yet.</p>`
+        : `<div class="grid" style="gap:11px">${tasks.map(t => taskCard(t)).join('')}</div>`}
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:14px">Your submissions</h2>
+      ${subs.filter(s => s.phone === u.phone).length === 0
+        ? `<p class="muted small">You haven't submitted any work yet.</p>`
+        : `<div class="grid" style="gap:11px">${subs.filter(s => s.phone === u.phone).map(s => submissionRow(s)).join('')}</div>`}
+    </div>
+  </div>`;
+}
+
+function submissionRow(s){
+  const task = getTasks().find(t => t.id === s.taskId);
+  const badge = s.status === 'approved' ? 'green' : s.status === 'rejected' ? 'red' : 'amber';
+  return `
+  <div class="task">
+    <div class="ico"><i data-lucide="${s.status==='approved'?'check-circle':s.status==='rejected'?'x-circle':'clock'}"></i></div>
+    <div style="flex:1;min-width:0">
+      <strong>${esc(task ? task.title : 'Removed task')}</strong>
+      <div class="small muted" style="margin-top:4px">${new Date(s.submittedAt).toLocaleString()}</div>
+      ${s.reason ? `<div class="small" style="margin-top:6px;color:#fca5a5">${esc(s.reason)}</div>` : ''}
+    </div>
+    <div style="text-align:right;flex-shrink:0">
+      <span class="badge ${badge}">${s.status}</span>
+      <div class="pay mono" style="margin-top:8px">${fmt(task ? task.reward : 0)}</div>
+    </div>
+  </div>`;
+}
+
+function openTask(id){
+  if (!guard()) return;
+  const t = getTasks().find(x => x.id === id);
+  if (!t) { toast('Task not found', 'err'); return; }
+  const u = me();
+
+  modal(
+    esc(t.title),
+    `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px">
+       <span class="badge grey">${esc(t.category)}</span>
+       <span class="badge green">${fmt(t.reward)}</span>
+       <span class="badge grey">${PLANS[t.level].name}</span>
+     </div>
+     <p class="muted small" style="line-height:1.6">${esc(t.description)}</p>
+     <form id="taskForm" onsubmit="submitTask(event,'${t.id}')" style="margin-top:18px">
+       <div class="field">
+         <label>Submission note</label>
+         <textarea name="note" required placeholder="Describe what you did and how HR can verify it..."></textarea>
+       </div>
+       <div class="field">
+         <label>Deliverable link (optional)</label>
+         <input name="link" placeholder="https://drive.google.com/...">
+       </div>
+       <div class="notice">
+         <i data-lucide="info"></i>
+         <div class="tiny">Submitting sends your work to HR for review. Payment is credited only after approval.</div>
+       </div>
+       <div style="margin-top:18px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+         <button type="button" class="btn ghost" onclick="closeModal()">Cancel</button>
+         <button type="submit" class="btn primary">Submit work</button>
+       </div>
+     </form>`
+  );
+}
+
+function submitTask(e, taskId){
+  e.preventDefault();
+  if (!guard()) return;
+  const u = me();
+  const f = e.target;
+  const subs = getSubs();
+  if (subs.some(s => s.taskId === taskId && s.phone === u.phone)) {
+    toast('You already submitted this task.', 'err'); return;
+  }
+  subs.push({
+    id: uid(), taskId, phone: u.phone,
+    note: f.note.value.trim(), link: f.link.value.trim(),
+    status: 'pending', submittedAt: Date.now(), reviewedAt: null, reason: null
+  });
+  saveSubs(subs);
+  closeModal();
+  render();
+  toast('Work submitted. HR will review it shortly.');
+}
+
+/* =========================================================
+   11. EARNINGS
+   ========================================================= */
+function viewEarnings(){
+  const u = me();
+  const subs = getSubs().filter(s => s.phone === u.phone).sort((a,b) => b.submittedAt - a.submittedAt);
+  const wds  = getWds().filter(w => w.phone === u.phone).sort((a,b) => b.requestedAt - a.requestedAt);
+
+  return `
+  <div class="grid" style="gap:16px">
+    <div class="stat-grid">
+      <div class="stat"><div class="k">Approved earnings</div><div class="v mono">${fmt(u.earned)}</div></div>
+      <div class="stat"><div class="k">Welcome credit</div><div class="v mono">${fmt(u.credit)}</div></div>
+      <div class="stat"><div class="k">Withdrawn</div><div class="v mono">${fmt(u.withdrawn)}</div></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:14px">Task submissions</h2>
+      ${subs.length === 0
+        ? `<p class="muted small">No submissions yet. Head to the task queue to get started.</p>`
+        : `<div class="grid" style="gap:11px">${subs.map(submissionRow).join('')}</div>`}
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:14px">Withdrawal requests</h2>
+      ${wds.length === 0
+        ? `<p class="muted small">No withdrawal requests yet.</p>`
+        : `<div class="grid" style="gap:11px">${wds.map(w => `
+            <div class="task">
+              <div class="ico"><i data-lucide="banknote"></i></div>
+              <div style="flex:1">
+                <strong class="mono">${fmt(w.amount)}</strong>
+                <div class="small muted" style="margin-top:4px">${new Date(w.requestedAt).toLocaleString()}</div>
+              </div>
+              <div style="text-align:right">
+                <span class="badge ${w.status==='paid'?'green':w.status==='rejected'?'red':'amber'}">${w.status}</span>
+              </div>
+            </div>`).join('')}</div>`}
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   12. WITHDRAW
+   ========================================================= */
+function viewWithdraw(){
+  const u = me(); const s = settings();
+  const bal = balance(u);
+
+  return `
+  <div class="grid" style="gap:16px">
+    <div class="balance">
+      <div class="label">Available to withdraw</div>
+      <div class="amount mono">${fmt(bal)}</div>
+      <div class="meta">Minimum withdrawal: ${fmt(s.minWithdraw)}</div>
+    </div>
+
+    ${!u.activated ? `
+    <div class="paywall">
+      <i data-lucide="lock"></i>
+      <div style="flex:1">
+        <h3>Withdrawals are locked</h3>
+        <p class="muted small" style="margin:6px 0 14px">Activate your account to withdraw your balance.</p>
+        <button class="btn primary" onclick="go('activate')">Activate account</button>
+      </div>
+    </div>` : !u.bank ? `
+    <div class="paywall">
+      <i data-lucide="landmark"></i>
+      <div style="flex:1">
+        <h3>Add a bank account first</h3>
+        <p class="muted small" style="margin:6px 0 14px">We need your settlement details before you can request a payout.</p>
+        <button class="btn primary" onclick="go('bank')">Set up bank account</button>
+      </div>
+    </div>` : `
+    <div class="card">
+      <h2 style="margin-bottom:16px">Request withdrawal</h2>
+      <form onsubmit="requestWithdraw(event)">
+        <div class="field">
+          <label>Amount (NGN)</label>
+          <input name="amount" type="number" min="${s.minWithdraw}" max="${bal}" required placeholder="${s.minWithdraw}">
+        </div>
+        <div class="card" style="background:#0a1523;margin-bottom:16px;padding:16px">
+          <div class="tiny muted" style="margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase;font-weight:700">Settlement account</div>
+          <strong>${esc(u.bank.bankName)}</strong>
+          <div class="small muted" style="margin-top:3px">${esc(u.bank.accountName)} · ${esc(u.bank.accountNumber)}</div>
+        </div>
+        <button class="btn primary wide" type="submit"><i data-lucide="send"></i> Request payout</button>
+      </form>
+    </div>`}
+
+    <div class="card">
+      <h2 style="margin-bottom:12px">Payout rules</h2>
+      <ul class="small muted" style="list-style:none;display:grid;gap:10px;line-height:1.6">
+        <li>• Minimum withdrawal is ${fmt(s.minWithdraw)}.</li>
+        <li>• Requests are reviewed manually by HR before settlement.</li>
+        <li>• The requested amount is held from your balance while the request is pending.</li>
+        <li>• Rejected requests are returned to your balance automatically.</li>
+      </ul>
+    </div>
+  </div>`;
+}
+
+function requestWithdraw(e){
+  e.preventDefault();
+  if (!guard()) return;
+  const u = me(); const s = settings();
+  const amount = Number(e.target.amount.value);
+  if (!amount || amount < s.minWithdraw) { toast('Minimum withdrawal is ' + fmt(s.minWithdraw), 'err'); return; }
+  if (amount > balance(u)) { toast('Amount exceeds your available balance', 'err'); return; }
+  if (!u.bank) { toast('Add a bank account first', 'err'); return; }
+
+  const wds = getWds();
+  wds.push({ id: uid(), phone: u.phone, amount, status: 'pending', requestedAt: Date.now(), bank: u.bank });
+  saveWds(wds);
+  updateMe(x => { x.withdrawn = (x.withdrawn || 0) + amount; });
+  e.target.reset();
+  render();
+  toast('Withdrawal request submitted for review.');
+}
+
+/* =========================================================
+   13. BANK ACCOUNT
+   ========================================================= */
+function viewBank(){
+  const u = me();
+  return `
+  <div class="grid" style="gap:16px">
+    ${u.bank ? `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2>Saved settlement account</h2>
+        <span class="badge green"><i data-lucide="check"></i> Active</span>
+      </div>
+      <div class="grid g2" style="gap:14px">
+        <div><div class="tiny muted" style="margin-bottom:3px">Bank</div><strong>${esc(u.bank.bankName)}</strong></div>
+        <div><div class="tiny muted" style="margin-bottom:3px">Account number</div><strong class="mono">${esc(u.bank.accountNumber)}</strong></div>
+        <div><div class="tiny muted" style="margin-bottom:3px">Account name</div><strong>${esc(u.bank.accountName)}</strong></div>
+      </div>
+    </div>` : ''}
+
+    <div class="card">
+      <h2 style="margin-bottom:6px">${u.bank ? 'Update bank account' : 'Add bank account'}</h2>
+      <p class="muted small" style="margin-bottom:18px">Used for payouts. Make sure the account name matches your ID.</p>
+      <form onsubmit="saveBank(event)">
+        <div class="field"><label>Bank name</label><input name="bankName" required value="${u.bank?esc(u.bank.bankName):''}" placeholder="e.g. Access Bank"></div>
+        <div class="field"><label>Account number</label><input name="accountNumber" required value="${u.bank?esc(u.bank.accountNumber):''}" placeholder="0123456789" inputmode="numeric"></div>
+        <div class="field"><label>Account name</label><input name="accountName" required value="${u.bank?esc(u.bank.accountName):''}" placeholder="Ada Okafor"></div>
+        <button class="btn primary wide" type="submit" style="margin-top:6px"><i data-lucide="save"></i> Save bank account</button>
+      </form>
+    </div>
+  </div>`;
+}
+
+function saveBank(e){
+  e.preventDefault();
+  const f = e.target;
+  updateMe(u => { u.bank = { bankName: f.bankName.value.trim(), accountNumber: f.accountNumber.value.trim(), accountName: f.accountName.value.trim() }; });
+  render();
+  toast('Bank account saved.');
+}
+
+/* =========================================================
+   14. ACTIVATION
+   ========================================================= */
+function viewActivate(){
+  const u = me(); const s = settings();
+  const plan = PLANS[u.activationPlan || u.plan];
+  const pending = u.activationStatus === 'pending';
+
+  return `
+  <div class="grid" style="gap:16px">
+
+    ${u.activated ? `
+    <div class="card" style="border-color:rgba(16,185,129,.4)">
+      <div style="display:flex;gap:14px;align-items:center">
+        <i data-lucide="check-circle" style="color:var(--em);width:28px;height:28px;flex:0 0 28px"></i>
+        <div><h2>Account activated</h2><p class="muted small" style="margin-top:3px">Your ${PLANS[u.plan].name} membership is live. Full access unlocked.</p></div>
+      </div>
+    </div>` : pending ? `
+    <div class="paywall">
+      <i data-lucide="clock"></i>
+      <div style="flex:1">
+        <h3>Awaiting verification</h3>
+        <p class="muted small" style="margin:6px 0 14px">
+          Your receipt was submitted. HR will confirm your payment and activate your account.
+          If it has been more than a few hours, message support on Telegram with your phone number
+          <strong class="inline-code">${esc(u.phone)}</strong>.
+        </p>
+        <a class="btn primary" href="${esc(s.telegram)}" target="_blank" rel="noopener">
+          <i data-lucide="message-circle"></i> Contact support on Telegram
+        </a>
+      </div>
+    </div>` : `
+    <div class="card">
+      <h2>Activate your ${plan.name} membership</h2>
+      <p class="muted small" style="margin:6px 0 18px">Pay the membership fee below, then send your receipt on Telegram. HR activates your account manually.</p>
+
+      <div class="stat-grid" style="margin-bottom:18px">
+        <div class="stat"><div class="k">Membership</div><div class="v" style="font-size:18px">${plan.name}</div></div>
+        <div class="stat"><div class="k">Amount due</div><div class="v mono">${fmt(plan.fee)}</div></div>
+        <div class="stat"><div class="k">Welcome credit</div><div class="v mono">${fmt(plan.credit)}</div></div>
+      </div>
+
+      <div class="card" style="background:#0a1523;padding:18px">
+        <div class="tiny muted" style="letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;font-weight:700">Payment destination</div>
+        <div class="grid" style="gap:12px">
+          <div><div class="tiny muted" style="margin-bottom:3px">Bank</div><strong>${esc(s.bankName)}</strong></div>
+          <div><div class="tiny muted" style="margin-bottom:3px">Account name</div><strong>${esc(s.accountName)}</strong></div>
+          <div><div class="tiny muted" style="margin-bottom:3px">Account number</div><strong class="mono" style="font-size:20px;letter-spacing:.04em">${esc(s.accountNumber)}</strong></div>
+          <div><div class="tiny muted" style="margin-bottom:3px">Amount</div><strong class="mono">${fmt(plan.fee)}</strong></div>
+          <div><div class="tiny muted" style="margin-bottom:3px">Reference</div><strong class="inline-code">${esc(u.phone)}</strong></div>
+        </div>
+      </div>
+
+      <div class="notice" style="margin:18px 0">
+        <i data-lucide="info"></i>
+        <div class="tiny" style="line-height:1.6">
+          After paying, send <strong>your receipt and this phone number (${esc(u.phone)})</strong> to our Telegram support.
+          Use the reference above as your transfer narration so HR can match your payment.
+        </div>
+      </div>
+
+      <div class="grid g2" style="gap:11px">
+        <a class="btn primary" href="${esc(s.telegram)}" target="_blank" rel="noopener">
+          <i data-lucide="message-circle"></i> Open Telegram support
+        </a>
+        <button class="btn ghost" onclick="markPending()">
+          <i data-lucide="upload"></i> I have sent my receipt
+        </button>
+      </div>
+    </div>`}
+
+    <div class="card">
+      <h2 style="margin-bottom:12px">What activation unlocks</h2>
+      <ul class="small muted" style="list-style:none;display:grid;gap:10px;line-height:1.6">
+        <li>• Full access to your ${plan.name} task queue</li>
+        <li>• Task submissions and HR review</li>
+        <li>• Withdrawals to your bank account</li>
+        <li>• Unlocking your ${fmt(plan.credit)} welcome credit</li>
+      </ul>
+    </div>
+  </div>`;
+}
+
+function markPending(){
+  updateMe(u => { u.activationStatus = 'pending'; u.activationPlan = u.plan; });
+  render();
+  toast('Marked as submitted. HR will verify your receipt.');
+}
+
+/* =========================================================
+   15. PROFILE
+   ========================================================= */
+function viewProfile(){
+  const u = me(); const p = PLANS[u.plan]; const s = settings();
+  return `
+  <div class="grid" style="gap:16px">
+    <div class="card">
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:20px;flex-wrap:wrap">
+        <div class="logo" style="width:58px;height:58px;border-radius:17px;font-size:19px">${esc(u.firstName[0])}${esc(u.lastName[0])}</div>
+        <div>
+          <h2>${esc(u.firstName)} ${esc(u.lastName)}</h2>
+          <div class="muted small" style="margin-top:2px">${esc(u.email)}</div>
+        </div>
+      </div>
+      <div class="grid g2" style="gap:14px">
+        <div><div class="tiny muted" style="margin-bottom:3px">Phone</div><strong>${esc(u.phone)}</strong></div>
+        <div><div class="tiny muted" style="margin-bottom:3px">Country</div><strong>${esc(u.country)}</strong></div>
+        <div><div class="tiny muted" style="margin-bottom:3px">Membership</div><strong>${p.name} — ${fmt(p.fee)}/month</strong></div>
+        <div><div class="tiny muted" style="margin-bottom:3px">Status</div><strong>${u.activated ? 'Active' : (u.activationStatus === 'pending' ? 'Pending verification' : 'Not activated')}</strong></div>
+        <div><div class="tiny muted" style="margin-bottom:3px">Joined</div><strong>${new Date(u.createdAt).toLocaleDateString()}</strong></div>
+        <div><div class="tiny muted" style="margin-bottom:3px">Local currency</div><strong>${u.currency} — ${money(p.fee, u.currency)}/month</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:10px">Change plan</h2>
+      <p class="muted small" style="margin-bottom:16px">Switching plans updates your task tier. Activation is required for the new plan.</p>
+      <div class="grid g3" style="gap:11px">
+        ${Object.values(PLANS).map(pl => `
+          <button class="btn ${pl.key===u.plan?'primary':'ghost'}" onclick="switchPlan('${pl.key}')">
+            ${pl.name} · ${fmt(pl.fee)}
+          </button>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:12px">Support</h2>
+      <a class="btn ghost wide" href="${esc(s.telegram)}" target="_blank" rel="noopener" style="margin-bottom:11px">
+        <i data-lucide="message-circle"></i> Telegram support
+      </a>
+      <button class="btn danger wide" onclick="logout()">
+        <i data-lucide="log-out"></i> Sign out
+      </button>
+    </div>
+  </div>`;
+}
+
+function switchPlan(key){
+  const u = me();
+  if (key === u.plan) return;
+  const pl = PLANS[key];
+  updateMe(x => {
+    x.plan = key;
+    x.activationPlan = key;
+    x.activated = false;
+    x.activationStatus = 'none';
+    x.credit = pl.credit;
+  });
+  render();
+  toast('Switched to ' + pl.name + '. Activation required for the new plan.');
+}
+
+/* =========================================================
+   16. HR WORKSPACE
+   ========================================================= */
+function viewHR(){
+  if (!state.hrAuthed) {
+    return `
+    <div class="card" style="max-width:460px;margin:0 auto">
+      <h2>HR access</h2>
+      <p class="muted small" style="margin:6px 0 18px">Enter the HR workspace code to manage tasks, submissions and payouts.</p>
+      <form onsubmit="hrLogin(event)">
+        <div class="field"><label>Workspace code</label><input name="code" required placeholder="HR-2026" autocomplete="off"></div>
+        <button class="btn primary wide" type="submit"><i data-lucide="unlock"></i> Enter workspace</button>
+      </form>
+      <p class="tiny muted" style="margin-top:16px">Workspace code: <strong class="inline-code">${esc(settings().hrCode)}</strong></p>
+    </div>`;
+  }
+
+  const tabs = [['tasks','Tasks'],['submissions','Submissions'],['withdrawals','Withdrawals'],['contributors','Contributors'],['settings','Settings']];
+  const tabBar = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
+    ${tabs.map(([k,label]) => `<button class="btn sm ${state.hrTab===k?'primary':'ghost'}" onclick="state.hrTab='${k}';render()">${label}</button>`).join('')}
+  </div>`;
+
+  const body =
+    state.hrTab === 'tasks'        ? hrTasks() :
+    state.hrTab === 'submissions'  ? hrSubmissions() :
+    state.hrTab === 'withdrawals'  ? hrWithdrawals() :
+    state.hrTab === 'contributors' ? hrContributors() :
+    hrSettings();
+
+  return `<div>${tabBar}${body}</div>`;
+}
+
+function hrLogin(e){
+  e.preventDefault();
+  if (e.target.code.value.trim() !== settings().hrCode) { toast('Invalid workspace code', 'err'); return; }
+  state.hrAuthed = true;
+  render();
+  toast('HR workspace unlocked.');
+}
+
+/* ----- HR: tasks ----- */
+function hrTasks(){
+  const tasks = getTasks();
+  return `
+  <div class="grid" style="gap:16px">
+    <div class="card">
+      <h2 style="margin-bottom:16px">Upload a new task</h2>
+      <form onsubmit="hrAddTask(event)">
+        <div class="field"><label>Task title</label><input name="title" required placeholder="Write a 600-word blog article"></div>
+        <div class="field"><label>Description</label><textarea name="description" required placeholder="What the contributor must deliver..."></textarea></div>
+        <div class="row">
+          <div class="field"><label>Membership tier</label>
+            <select name="level">
+              <option value="beginner">Beginner</option>
+              <option value="pro">Pro</option>
+              <option value="premium">Premium</option>
+            </select>
+          </div>
+          <div class="field"><label>Category</label>
+            <select name="category">
+              ${['Writing','Data Entry','Transcription','Social Media','Research','Design','Testing','Virtual Assistance','AI Content']
+                .map(c => `<option value="${c}">${c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Reward (NGN)</label><input name="reward" type="number" min="100" required placeholder="1000"></div>
+        </div>
+        <button class="btn primary" type="submit"><i data-lucide="plus"></i> Publish task</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:14px">Published tasks (${tasks.length})</h2>
+      <div class="grid" style="gap:11px">
+        ${tasks.length === 0 ? '<p class="muted small">No tasks published yet.</p>' :
+          tasks.map(t => `
+          <div class="task">
+            <div class="ico"><i data-lucide="${iconFor(t.category)}"></i></div>
+            <div style="flex:1;min-width:0">
+              <strong>${esc(t.title)}</strong>
+              <div class="small muted" style="margin-top:4px">${esc(t.category)} · ${PLANS[t.level].name}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div class="pay mono">${fmt(t.reward)}</div>
+              <button class="btn danger sm" style="margin-top:8px" onclick="hrDeleteTask('${t.id}')">Delete</button>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function hrAddTask(e){
+  e.preventDefault();
+  const f = e.target;
+  const tasks = getTasks();
+  tasks.unshift({
+    id: uid(),
+    title: f.title.value.trim(),
+    description: f.description.value.trim(),
+    level: f.level.value,
+    category: f.category.value,
+    reward: Number(f.reward.value)
+  });
+  saveTasks(tasks);
+  e.target.reset();
+  render();
+  toast('Task published.');
+}
+
+function hrDeleteTask(id){
+  saveTasks(getTasks().filter(t => t.id !== id));
+  render();
+  toast('Task deleted.');
+}
+
+/* ----- HR: submissions ----- */
+function hrSubmissions(){
+  const subs = getSubs().sort((a,b) => b.submittedAt - a.submittedAt);
+  const pending = subs.filter(s => s.status === 'pending');
+  const others  = subs.filter(s => s.status !== 'pending');
+
+  const row = (s) => {
+    const task = getTasks().find(t => t.id === s.taskId);
+    const u = getUsers()[s.phone] || {};
+    return `
+    <div class="task">
+      <div class="ico"><i data-lucide="${s.status==='approved'?'check-circle':s.status==='rejected'?'x-circle':'clock'}"></i></div>
+      <div style="flex:1;min-width:0">
+        <strong>${esc(task ? task.title : 'Removed task')}</strong>
+        <div class="small muted" style="margin-top:4px">${esc(u.firstName||'')} ${esc(u.lastName||'')} · ${esc(s.phone)}</div>
+        <div class="small muted">${new Date(s.submittedAt).toLocaleString()}</div>
+        ${s.note ? `<div class="small" style="margin-top:8px;color:#cfe0f0;line-height:1.55">${esc(s.note)}</div>` : ''}
+        ${s.link ? `<div class="small" style="margin-top:4px"><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.link)}</a></div>` : ''}
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div class="pay mono">${fmt(task ? task.reward : 0)}</div>
+        ${s.status === 'pending' ? `
+          <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:flex-end">
+            <button class="btn primary sm" onclick="reviewSub('${s.id}','approved')">Approve</button>
+            <button class="btn danger sm" onclick="reviewSub('${s.id}','rejected')">Reject</button>
+          </div>` : `<span class="badge ${s.status==='approved'?'green':'red'}" style="margin-top:8px">${s.status}</span>`}
+      </div>
+    </div>`;
+  };
+
+  return `
+  <div class="grid" style="gap:16px">
+    <div class="card">
+      <h2 style="margin-bottom:14px">Pending review (${pending.length})</h2>
+      ${pending.length === 0 ? '<p class="muted small">Nothing awaiting review.</p>' :
+        `<div class="grid" style="gap:11px">${pending.map(row).join('')}</div>`}
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:14px">Reviewed (${others.length})</h2>
+      ${others.length === 0 ? '<p class="muted small">No reviewed submissions yet.</p>' :
+        `<div class="grid" style="gap:11px">${others.slice(0,20).map(row).join('')}</div>`}
+    </div>
+  </div>`;
+}
+
+function reviewSub(id, status){
+  const subs = getSubs();
+  const s = subs.find(x => x.id === id);
+  if (!s || s.status !== 'pending') return;
+  const task = getTasks().find(t => t.id === s.taskId);
+
+  s.status = status;
+  s.reviewedAt = Date.now();
+  if (status === 'rejected') s.reason = 'Did not meet the task requirements.';
+  saveSubs(subs);
+
+  if (status === 'approved' && task) {
+    const all = getUsers();
+    if (all[s.phone]) {
+      all[s.phone].earned = (all[s.phone].earned || 0) + task.reward;
+      saveUsers(all);
+    }
+  }
+  render();
+  toast('Submission ' + status + '.');
+}
+
+/* ----- HR: withdrawals ----- */
+function hrWithdrawals(){
+  const wds = getWds().sort((a,b) => b.requestedAt - a.requestedAt);
+  return `
+  <div class="card">
+    <h2 style="margin-bottom:14px">Withdrawal requests (${wds.length})</h2>
+    ${wds.length === 0 ? '<p class="muted small">No withdrawal requests.</p>' :
+      `<div class="grid" style="gap:11px">${wds.map(w => {
+        const u = getUsers()[w.phone] || {};
+        return `
+        <div class="task">
+          <div class="ico"><i data-lucide="banknote"></i></div>
+          <div style="flex:1;min-width:0">
+            <strong class="mono">${fmt(w.amount)}</strong>
+            <div class="small muted" style="margin-top:4px">${esc(u.firstName||'')} ${esc(u.lastName||'')} · ${esc(w.phone)}</div>
+            <div class="small muted">${esc(w.bank.bankName)} · ${esc(w.bank.accountNumber)} · ${esc(w.bank.accountName)}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            ${w.status === 'pending' ? `
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+                <button class="btn primary sm" onclick="reviewWd('${w.id}','paid')">Mark paid</button>
+                <button class="btn danger sm" onclick="reviewWd('${w.id}','rejected')">Reject</button>
+              </div>` : `<span class="badge ${w.status==='paid'?'green':'red'}">${w.status}</span>`}
+          </div>
+        </div>`;
+      }).join('')}</div>`}
+  </div>`;
+}
+
+function reviewWd(id, status){
+  const wds = getWds();
+  const w = wds.find(x => x.id === id);
+  if (!w || w.status !== 'pending') return;
+  w.status = status;
+  saveWds(wds);
+  if (status === 'rejected') {
+    updateMePhone(w.phone, u => { u.withdrawn = Math.max(0, (u.withdrawn || 0) - w.amount); });
+  }
+  render();
+  toast('Withdrawal ' + status + '.');
+}
+
+function updateMePhone(phone, fn){
+  const all = getUsers(); if (!all[phone]) return;
+  fn(all[phone]); saveUsers(all);
+}
+
+/* ----- HR: contributors ----- */
+function hrContributors(){
+  const users = Object.values(getUsers()).sort((a,b) => b.createdAt - a.createdAt);
+  return `
+  <div class="card">
+    <h2 style="margin-bottom:14px">Contributors (${users.length})</h2>
+    ${users.length === 0 ? '<p class="muted small">No registered contributors yet.</p>' :
+      `<div class="grid" style="gap:11px">${users.map(u => `
+        <div class="task">
+          <div class="ico"><i data-lucide="user"></i></div>
+          <div style="flex:1;min-width:0">
+            <strong>${esc(u.firstName)} ${esc(u.lastName)}</strong>
+            <div class="small muted" style="margin-top:3px">${esc(u.phone)} · ${esc(u.country)}</div>
+            <div class="small muted">${PLANS[u.plan].name} · Balance ${fmt(balance(u))}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            ${u.activated
+              ? '<span class="badge green">Active</span>'
+              : u.activationStatus === 'pending'
+                ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+                     <span class="badge amber">Pending</span>
+                     <button class="btn primary sm" onclick="hrActivate('${esc(u.phone)}')">Activate</button>
+                   </div>`
+                : `<span class="badge grey">Not activated</span>`}
+          </div>
+        </div>`).join('')}</div>`}
+  </div>`;
+}
+
+function hrActivate(phone){
+  updateMePhone(phone, u => { u.activated = true; u.activationStatus = 'active'; });
+  render();
+  toast('Account activated.');
+}
+
+/* ----- HR: settings ----- */
+function hrSettings(){
+  const s = settings();
+  return `
+  <div class="card" style="max-width:640px">
+    <h2 style="margin-bottom:6px">Platform settings</h2>
+    <p class="muted small" style="margin-bottom:18px">These values appear on the activation page and in support links.</p>
+    <form onsubmit="hrSaveSettings(event)">
+      <div class="field"><label>Bank name</label><input name="bankName" required value="${esc(s.bankName)}"></div>
+      <div class="field"><label>Account name</label><input name="accountName" required value="${esc(s.accountName)}"></div>
+      <div class="field"><label>Account number</label><input name="accountNumber" required value="${esc(s.accountNumber)}"></div>
+      <div class="field"><label>Telegram support link</label><input name="telegram" required value="${esc(s.telegram)}"></div>
+      <div class="row">
+        <div class="field"><label>Minimum withdrawal (NGN)</label><input name="minWithdraw" type="number" required value="${s.minWithdraw}"></div>
+        <div class="field"><label>HR workspace code</label><input name="hrCode" required value="${esc(s.hrCode)}"></div>
+      </div>
+      <button class="btn primary" type="submit"><i data-lucide="save"></i> Save settings</button>
+    </form>
+  </div>`;
+}
+
+function hrSaveSettings(e){
+  e.preventDefault();
+  const f = e.target;
+  DB.set('settings', {
+    bankName: f.bankName.value.trim(),
+    accountName: f.accountName.value.trim(),
+    accountNumber: f.accountNumber.value.trim(),
+    telegram: f.telegram.value.trim(),
+    minWithdraw: Number(f.minWithdraw.value),
+    hrCode: f.hrCode.value.trim()
+  });
+  render();
+  toast('Settings saved.');
+}
+
+/* =========================================================
+   17. INIT
+   ========================================================= */
+function seed(){
+  if (!DB.get('tasks', null)) {
+    saveTasks(SEED_TASKS.map(t => Object.assign({ id: uid() }, t)));
+  }
+  if (!DB.get('users', null)) saveUsers({});
+  if (!DB.get('submissions', null)) saveSubs([]);
+  if (!DB.get('withdrawals', null)) saveWds([]);
+}
+
+function init(){
+  seed();
+  const session = DB.get('session', null);
+  if (session && session.phone && getUsers()[session.phone]) {
+    state.phone = session.phone;
+    state.route = 'overview';
+  }
+  render();
+}
+
+/* expose handlers used by inline attributes */
+Object.assign(window, {
+  go, render, toggleSidebar, closeModal,
+  startRegistration, register, login, logout,
+  openTask, submitTask, requestWithdraw, saveBank,
+  markPending, switchPlan,
+  hrLogin, hrAddTask, hrDeleteTask, reviewSub, reviewWd, hrActivate, hrSaveSettings,
+  state
+});
+
+init();
+</script>
+</body>
+</html>
